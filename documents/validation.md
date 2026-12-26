@@ -34,3 +34,7 @@ At full speed : 50 frames a second, or 60 for all but the European MZ-700.
 | Space Harrier | 15% |
 | Club Golf, in BASIC | 12% |
 | An MZ-80K or MZ-80A game | 10% |
+
+## The joysticks
+
+`python3 source/tests/joystick.py`, on the PC, 26th December 2026 : right. S-BASIC's `JOY` gives 0, 128 and 255 for both joysticks in both directions, and each button. Of the 832 MZ-700 programs here only Super Helicopter seems to read them, besides those in BASIC. It hasn't been played with them.

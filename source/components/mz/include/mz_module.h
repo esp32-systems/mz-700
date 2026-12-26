@@ -130,11 +130,13 @@ void TAPSave(void);
 const uint8_t *TAPFirst(int *size);                                                 // Its first program, and move past it
 //      mz_keyboard.c
 enum { JOY_LEFT = 1,JOY_RIGHT = 2,JOY_UP = 4,JOY_DOWN = 8,JOY_BUTTON = 16,JOY_BUTTON2 = 32 };
-#define KEY_LAYOUTS     (5)
+#define KEY_LAYOUTS     (6)
 void KEYUpdate(void);                                                               // Once a frame
 void KEYType(const char *text);
 bool KEYIsTyping(void);
 void KEYSetJoystick(int n,uint8_t bits);                                            // From a gamepad : JOY_xxx
+void KEYSetStick(int n,int x,int y);                                                // Where its stick is, -128 to 127
+uint8_t KEYJoysticks(int blank);
 void KEYHoldJoystick(int n,uint8_t bits);                                           // From control.py
 void KEYSetPad(int layout);                                                         // Which keys it is
 int KEYGetPad(void);

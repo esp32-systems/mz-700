@@ -93,6 +93,9 @@ static void _Press(int key) { rows[(key & 0x7F) >> 3] |= 1 << (key & 7); }
 //
 // *******************************************************************************************
 
+#define LAYOUT_JOYSTICKS (KEY_LAYOUTS - 1)
+#define STICK_FIRST     (300)                                                       // T-states that a joystick's bits are low : this, and
+#define STICK_STEP      (28)                                                        // each of 256
 #define DOWN_FRAMES     (5)
 #define KEY_FRAMES      (10)
 #define LINE_FRAMES     (20)                                                        // After CR, for it to be done
@@ -127,14 +130,41 @@ static const struct { const char *name;char keys[6]; } layouts[KEY_LAYOUTS] = { 
     { "4 6 8 2",{ '4','6','8','2',' ','5' } },
     { "A D W S",{ 'A','D','W','S',' ','\n' } },
     { "Z X Q A",{ 'Z','X','Q','A',' ','\n' } },
-    { "Z / Q A",{ 'Z','/','Q','A',' ','\n' } }
+    { "Z / Q A",{ 'Z','/','Q','A',' ','\n' } },
+    { "MZ-700 joysticks",{ 0 } }                                                    // Not keys
 };
+static int8_t sticks[2][2];                                                         // Across and down
 
 void KEYSetPad(int n) { if (n >= 0 && n < KEY_LAYOUTS) layout = n; }
 int KEYGetPad(void) { return layout; }
 const char *KEYPadName(int n) { return layouts[n].name; }
 void KEYSetJoystick(int n,uint8_t bits) { pads[n] = bits; }
 void KEYHoldJoystick(int n,uint8_t bits) { held[n] = bits; }
+void KEYSetStick(int n,int x,int y) { sticks[n][0] = (x < -128) ? -128 : (x > 127) ? 127 : x;sticks[n][1] = (y < -128) ? -128 : (y > 127) ? 127 : y; }
+
+/**
+ * @brief      What $E008's bits 1 to 4 are, from the two joysticks (MZ-1X03).
+ *
+ * @param[in]  blank  T-states since the vertical blanking began, or -1 in the picture
+ *
+ *     Each stick has two bits : across, and down. In the picture they are its two buttons, low if pressed. As the
+ *     blanking begins they go low, for as long as the stick is far to the right, or down : BASIC's JOY counts to 255.
+ */
+uint8_t KEEPINRAM(KEYJoysticks)(int blank) {
+    if (layout != LAYOUT_JOYSTICKS) return 0x1E;
+    uint8_t result = 0;
+    for (int i = 0;i < 4;i++) {
+        const uint8_t bits = pads[i >> 1] | held[i >> 1];
+        bool isHigh = (bits & ((i & 1) ? JOY_BUTTON2 : JOY_BUTTON)) == 0;
+        if (blank >= 0) {
+            const uint8_t hold = held[i >> 1] >> ((i & 1) ? 2 : 0);                 // From control.py : left and right, or up and down
+            const int at = (hold & 1) ? 0 : (hold & 2) ? 255 : sticks[i >> 1][i & 1] + 128;
+            isHigh = blank > STICK_FIRST + at * STICK_STEP;
+        }
+        if (isHigh) result |= 2 << i;
+    }
+    return result;
+}
 
 static void _Name(int name) {
     const uint8_t key = named[_Keyboard()][name];
@@ -144,6 +174,7 @@ static void _Name(int name) {
 }
 
 static void _Joysticks(void) {
+    if (layout == LAYOUT_JOYSTICKS) return;
     static const uint8_t cursors[4] = { NAME_LEFT,NAME_RIGHT,NAME_UP,NAME_DOWN };
     const uint8_t bits = pads[0] | pads[1] | held[0] | held[1];
     for (int i = 0;i < 6;i++) if (bits & (1 << i)) {

@@ -1,5 +1,9 @@
 # Changes
 
+## 26th December 2026 : version 1.2
+
+- **The MZ-700's joysticks.** Choose "MZ-700 joysticks" for "Pad" in the menu, and two gamepads are them. BASIC's `JOY` reads them.
+
 ## 26th December 2026 : version 1.1
 
 - **"Characters" in the menu** gives an MZ-700 the European or Japanese ones, whichever model it is.

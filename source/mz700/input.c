@@ -83,12 +83,15 @@ void INPUpdate(void) {
     for (int i = 0;i < 2;i++) {
         const HIDGAMEPAD *p = HIDReadGamepad(i);
         uint8_t bits = 0;
+        int across = 0,down = 0;
         if (p != NULL && p->connected) {
             const int x = (p->dx != 0) ? p->dx * 128 : p->lx,y = (p->dy != 0) ? p->dy * 128 : p->ly;
+            across = x;down = y;
             bits = ((x < -DEAD) ? JOY_LEFT : 0) | ((x > DEAD) ? JOY_RIGHT : 0) | ((y < -DEAD) ? JOY_UP : 0) | ((y > DEAD) ? JOY_DOWN : 0) |
                    ((p->a || p->x) ? JOY_BUTTON : 0) | ((p->b || p->y) ? JOY_BUTTON2 : 0);
         }
         KEYSetJoystick(i,bits);
+        KEYSetStick(i,across,down);
     }
     if (turboWanted) { turboWanted = false;MCHSetTurbo(!MCHGetTurbo()); }
     if (resetWanted) { resetWanted = false;INPRestart(); }

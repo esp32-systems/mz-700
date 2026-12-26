@@ -57,13 +57,16 @@ Letters, numbers and signs give what is on your own keyboard. These are differen
 | Backspace, Delete | DEL | Insert | INST |
 | F1 to F5 | The MZ-700's | Ctrl | CTRL |
 
-**A gamepad** is keys, as the MZ had no joysticks to begin with. "Pad" in the menu says which :
+**A gamepad** is keys, as few games know of joysticks. "Pad" in the menu says which :
 
 | | Left, right, up, down | Buttons |
 | --- | --- | --- |
 | Cursor keys | The cursor keys | Space, CR |
 | 4 6 8 2 | Those | Space, 5 |
 | A D W S, Z X Q A, Z / Q A | Those | Space, CR |
+| MZ-700 joysticks | No keys : the MZ-700's own joysticks, with both gamepads | Their two buttons |
+
+The joysticks are the MZ-1X03. In S-BASIC, `JOY(0)` and `JOY(1)` are how far across and down the first is, 0 to 255, and `JOY(2)` and `JOY(3)` the second. `JOY(4)` to `JOY(7)` are their buttons, -1 if pressed.
 
 ## The menu
 

@@ -26,7 +26,7 @@ The picture is 40 x 25 characters of 8 x 8, in the first 200 lines, and the firs
 | `D800` | The MZ-700's colours : bits 0 to 2 the paper, 4 to 6 the ink (blue, red, green), and 7 the second set of characters |
 | `E000` | The 8255, to `E003` |
 | `E004` | The 8253, to `E007` |
-| `E008` | Written, bit 0 lets counter 0 go : the sound. Read, bit 0 changes 69 times a second, and bit 7 is the horizontal blank |
+| `E008` | Written, bit 0 lets counter 0 go : the sound. Read, bit 0 changes 69 times a second, and bit 7 is the horizontal blank. Bits 1 to 4 are the joysticks : the first across and down, then the second. In the picture they are buttons, 0 if pressed. When the vertical blank begins they go low, for 300 T-states and 28 more for each of 0 to 255 (from S-BASIC's `JOY`) |
 | `F000` | A disk's ROM |
 
 **The MZ-700's banks**, by writing anything to a port :

@@ -153,7 +153,7 @@ static uint8_t KEEPINRAM(_ReadDevice)(uint16_t a) {
         case 4: case 5: case 6: case 7:
                             return PITRead(a & 3,now);
         case 8: case 9: case 10: case 11:
-            return (((now * 69 / MCH_CLOCK) & 1) ? 0x01 : 0) | (mchTiming->hasColour ? 0x1E : 0x7E) | (_InPicture(_Time()) ? 0 : 0x80);
+            return (((now * 69 / MCH_CLOCK) & 1) ? 0x01 : 0) | (mchTiming->hasColour ? KEYJoysticks((lineNow < MCH_SHOWN) ? -1 : (lineNow - MCH_SHOWN) * mchTiming->line5 / 5 + _Time()) : 0x7E) | (_InPicture(_Time()) ? 0 : 0x80);
     }
     return 0xFF;
 }

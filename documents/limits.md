@@ -5,7 +5,6 @@
 - The Quick Disk, and floppy disks. (`.qdf` and `.dsk` files don't work.)
 - The printer and plotter.
 - The MZ-800 and MZ-1500, and programs that need them. They have other graphics and sound.
-- The MZ-700's joysticks. The gamepad is keys.
 - The MZ-80K's own disk, printer and PCG-8000.
 
 ## What differs
