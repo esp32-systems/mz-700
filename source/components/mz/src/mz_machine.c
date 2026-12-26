@@ -114,10 +114,13 @@ static inline bool _HasVRAM(uint16_t a) { return model == MZ_80K || !(a & 0x800)
 static inline bool _InPicture(int t) { return lineNow < MCH_SHOWN && t < mchTiming->picture; }
 
 /**
- * @brief      How long the MZ-700 waits for the characters' memory.
+ * @brief      How long the MZ-700 waits for the characters' memory. This is called before anything is used, so for the devices it keeps
+ *             when that is : the Z80 only does it for ports.
  */
 static inline __attribute__((always_inline)) uint32_t _Wait(uint32_t time,uint16_t a) {
-    if ((a & 0xF000) != VRAM || !waitsNow || lineNow >= MCH_SHOWN) return 0;
+    if (a < VRAM) return 0;
+    if (a >= DEVICES) { z80.elapsed = time;return 0; }
+    if (!waitsNow || lineNow >= MCH_SHOWN) return 0;
     const int t = base + time;
     return (t < mchTiming->picture) ? mchTiming->picture - t : 0;
 }
