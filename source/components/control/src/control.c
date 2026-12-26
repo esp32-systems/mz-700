@@ -48,7 +48,7 @@
 //                                  4 ready. <in> 0 pretends that the cable is out, 1 in
 //      REPORT <type> <id> <data>   Pretend that a USB device sent this : D (its descriptor), G
 //                                  (a pad), U (unplugged) or M (mouse). id is its VID and PID
-//      STATS                       OK <us> <cycles> <us busy> <frames> <drawn> <free memory>
+//      STATS                       OK <us> <cycles> <us busy> <frames> <drawn> <free memory> <us in a frame>
 //      SOUND                       OK <data> : the last 10ms played, 16 bit samples, left, right
 //      TASKS                       OK <name>:<core>:<us>, ... since the last TASKS (the board)
 //      LINE <y>                    OK <count><colour>... : a line of the display (720), count 3

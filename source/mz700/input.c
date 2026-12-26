@@ -47,7 +47,7 @@ void INPTypeWhenReady(const char *text) {
     if (toType != NULL) *to = '\0';
 }
 
-void INPRestart(void) { free(toType);toType = NULL;startsTape = false;waitFrames = 0;MCHReset(); }
+void INPRestart(void) { KEYType("");free(toType);toType = NULL;startsTape = false;waitFrames = 0;MCHReset(); }
 void INPStartTape(void) { INPRestart();startsTape = true; }
 
 /**
