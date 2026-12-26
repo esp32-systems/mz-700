@@ -17,7 +17,7 @@
 #
 import glob,os,shutil,subprocess,sys,tempfile
 
-REPOSITORY = "esp32-systems/mz-700"
+REPOSITORY = "esp32-systems/sharp-mz700"
 NAME = "mz700-board"
 
 def Esptool():
