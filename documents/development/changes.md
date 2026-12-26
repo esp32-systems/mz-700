@@ -1,6 +1,6 @@
 # Changes
 
-## 26th December 2026 : since version 1.0
+## 26th December 2026 : version 1.1
 
 - **"Characters" in the menu** gives an MZ-700 the European or Japanese ones, whichever model it is.
 - **The board's green LED flashes while something loads.**
