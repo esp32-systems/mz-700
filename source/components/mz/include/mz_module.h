@@ -60,6 +60,7 @@ const char *MCHModelName(int model);
 bool MCHHasModel(int model);                                                        // Its ROMs are there
 void MCHSetModel(int model);                                                        // From the next reset
 int MCHGetModel(void);
+int MCHModelNow(void);                                                              // What it is until it is restarted
 void MCHSetPCG(int on);                                                             // From the next reset : a PCG-700
 int MCHGetPCG(void);
 void MCHReset(void);                                                                // Turn it off, and on

@@ -4,7 +4,7 @@
 #
 #       Name :      control.py
 #       Purpose :   Control the MZ-700 emulator (on the board, or the PC) from the PC.
-#       Date :      24th December 2026
+#       Date :      26th December 2026
 #       Author :    Paul Robson (paul@robsons.org.uk) and claude.ai
 #
 # *******************************************************************************************
@@ -234,7 +234,7 @@ class Storage:
 
 FRAME_RATE = 6000000 / (312 * 384)                                                # 50.08 frames a second
 
-JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"fire":16 }
+JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"fire":16,"fire2":32 }
 REGISTERS = [ "AF","BC","DE","HL","IX","IY","SP","PC","AF'","BC'","DE'","HL'","I","R","IM","IFF" ]
 
 #
@@ -448,13 +448,13 @@ def Main():
   mkdir <dir>                   make a directory
   roms [local dir]              put the ROMs in /roms/mz700 (from build/roms/mz700)
 
-  reset [256 | 512]             turn it off and on, perhaps with that much memory (K)
-  resetkey, breakkey            press the reset button, or BREAK (its NMI)
+  reset [model]                 turn it off and on, perhaps as another : 700, 700j, 80k or 80a
+  resetkey                      press the reset button
+  start <file>                  reset, and start the first program of a tape on the storage
+  tape [name | -]               what tape is in, or change it (- takes it out)
   sound                         what was played in the last 10ms
-  disk [drive] [name | -]       what is in the drives (0 or 1), or change it. The controller is there
-  joy <0 | 1> <moves>   ...  move a joystick : up down left right fire, one after another. Those
+  joy <0 | 1> <moves> ...       move a joystick : up down left right fire fire2, one after another. Those
                                 joined with + go together (left+fire)
-  mouse <across> <down> [n]     move it (decimal) ; buttons are 1 left, 2 right, 4 middle
   pause / resume                stop and start it
   run <frames>                  run that many frames, then pause
   profile [core] [lines]        where the board's time goes, by function or line, over 2 seconds
@@ -541,23 +541,22 @@ def Run(link,words,args):
         Need(words,1,1,"mkdir <dir>")
         storage.MakeDirectory(words[0])
     elif command == "reset":
-        Need(words,0,1,"reset [256 | 512]")
-        if words and words[0] not in ("256","512"): raise ControlError("reset [256 | 512]")
-        link.Command("RESET",*words)
+        models = [ "700","700j","80k","80a" ]
+        if len(words) > 1 or (words and words[0].lower() not in models): raise ControlError("reset [" + " | ".join(models) + "]")
+        link.Command("RESET",*[ "{0:X}".format(models.index(w.lower())) for w in words ])
     elif command == "resetkey":
         Need(words,0,0,"resetkey")
         link.Command("RESETKEY")
-    elif command == "breakkey":
-        Need(words,0,0,"breakkey")
-        link.Command("BREAKKEY")
-    elif command == "disk":
-        Need(words,0,2,"disk [drive] [name | -]")
-        if words and words[0] not in ("0","1"): raise ControlError("The drives are 0 and 1")
-        for drive in words[0] if words else "01":
-            name = link.Command("DISK",drive,*[ Name(w) for w in words[1:] ],timeout = 60)
-            print("{0} : {1}".format(drive,bytes.fromhex(name).decode("utf-8") or "nothing"))
+    elif command == "tape":
+        Need(words,0,1,"tape [name | -]")
+        at,turning,name = (link.Command("TAPE",*[ Name(w) for w in words ],timeout = 60) + " ").split(" ")[:3]
+        print("{0} at {1}%{2}".format(bytes.fromhex(name).decode("utf-8") or "nothing",int(at,16),", turning" if turning == "1" else ""))
+    elif command == "start":
+        Need(words,1,1,"start <file>")
+        link.Command("TAPE",Name(words[0]),timeout = 60)
+        link.Command("START")
     elif command == "joy":
-        Need(words,2,99,"joy <0 | 1> <moves>   ...")
+        Need(words,2,99,"joy <0 | 1> <moves> ...")
         for move in words[1:]:
             names = move.lower().split("+")
             if words[0] not in ("0","1") or any(n not in JOYSTICK for n in names): raise ControlError("joy <0 | 1> <" + " ".join(JOYSTICK) + ">")
@@ -565,9 +564,6 @@ def Run(link,words,args):
             time.sleep(0.15)
             link.Command("JOYSTICK",words[0],"0")
             time.sleep(0.03)
-    elif command == "mouse":
-        Need(words,2,3,"mouse <across> <down> [buttons]")
-        link.Command("MOUSE",*[ "{0:X}".format(int(w) & 0xFFFF) for w in words ])
     elif command == "sound":
         Need(words,0,0,"sound")
         data = bytes.fromhex(link.Command("SOUND"))

@@ -351,6 +351,7 @@ bool MCHInitialise(void) {
 void MCHSetROMs(ROMFILE *files) { roms = files; }
 const char *MCHModelName(int n) { return timings[n].name; }
 bool MCHHasModel(int n) { return roms != NULL && roms[n * 2].data != NULL && roms[n * 2 + 1].data != NULL; }
+int MCHModelNow(void) { return model; }
 int MCHGetModel(void) { return nextModel; }
 void MCHSetModel(int n) { if (n >= 0 && n < MCH_MODELS) nextModel = n; }
 const char *MCHMissingROMs(void) { return MCHHasModel(nextModel) ? "" : roms[nextModel * 2 + (roms[nextModel * 2].data != NULL)].name; }

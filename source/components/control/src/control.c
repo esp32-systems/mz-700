@@ -33,12 +33,12 @@
 //      SETREG <reg> <value>        AF BC DE HL IX IY SP PC A F B C D E H L I R
 //      PEEK <address> <n>          OK <data> : up to 4096 bytes, as the Z80 sees them now
 //      POKE <address> <data>
-//      RESETKEY, BREAKKEY          Press RESET, or BREAK (its NMI)
-//      RESET [256|512]             OK <k> : turn it off and on, perhaps with that much memory
+//      RESETKEY                    Press RESET
+//      RESET [<model>]             OK <model> : turn it off and on, perhaps as another (0 to 3)
 //      TYPE <text>                 Type it
-//      JOYSTICK <n> <bits>         Hold a joystick, 0 or 1 : 1 left, 2 right, 4 up, 8 down, 10 button
-//      MOUSE <dx> <dy> [<buttons>] Move it, by 16 bits each : 1 left, 2 right, 4 middle
-//      DISK <drive> [<name>]       OK <name> : what is in a drive (0 or 1), or put one in, or - for none
+//      JOYSTICK <n> <bits>         Hold a joystick, 0 or 1 : 1 left, 2 right, 4 up, 8 down, 10 and 20 buttons
+//      TAPE [<name>]               OK <at> <turning> <name> : what tape is in, or put one in, or - for none
+//      START                       Restart, and run the tape's first program
 //      PAUSE, RESUME               Stop and start the MZ
 //      RUN <frames>                Run that many frames, then pause
 //      TURBO [<n>]                 OK <n> : the Z80's, 0 or 1
