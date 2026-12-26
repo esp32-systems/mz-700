@@ -2,6 +2,7 @@
 
 ## 26th December 2026 : since version 1.0
 
+- **"Characters" in the menu** gives an MZ-700 the European or Japanese ones, whichever model it is.
 - **The board's green LED flashes while something loads.**
 - **In a list of files, a letter goes to the first name that starts with it**, and again to the next.
 

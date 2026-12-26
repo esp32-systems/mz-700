@@ -153,12 +153,26 @@ static void _ChangeModel(int direction) {
     _Say(model == was ? "There are no ROMs for another" : "Restart it now");
 }
 
+static void _Characters(char *buffer,int size) {
+    static const char *names[MCH_CHARACTERS] = { "Its own","European","Japanese" };
+    snprintf(buffer,size,"%s",names[MCHGetCharacters()]);
+}
+
+static void _ChangeCharacters(int direction) {
+    const int was = MCHGetCharacters();
+    int n = was;
+    do n = (n + direction + MCH_CHARACTERS) % MCH_CHARACTERS; while (n != was && !MCHHasCharacters(n));
+    MCHSetCharacters(n);
+    if (MCHModelNow() > MZ_700J) _Say("Only the MZ-700s can change them");
+}
+
 static const ITEM items[] = {
     { "Restart",NULL,NULL,_Reset },
     { "Start a file",NULL,NULL,_BrowseStart },
     { "RESET button",NULL,NULL,_PressReset },
     { NULL,NULL,NULL,NULL },
     { "Computer",_Model,_ChangeModel,NULL },
+    { "Characters",_Characters,_ChangeCharacters,NULL },
     { "PCG-700",_PCG,_ChangePCG,NULL },
     { NULL,NULL,NULL,NULL },
     { "Tape",_Tape,NULL,_BrowseTape },

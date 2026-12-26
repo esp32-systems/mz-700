@@ -17,6 +17,7 @@ It needs a C compiler, CMake and SDL3. `build/mz700 --help` lists the options.
 | `-load <file>` | The same, from anywhere on the PC |
 | `-tape <file>` | A tape, but don't start it |
 | `-model <name>` | `700`, `700j`, `80k` or `80a` |
+| `-characters <kind>` | `own`, `european` or `japanese` : those that an MZ-700 shows |
 | `-pcg` | With a PCG-700 |
 | `-slow` | Tapes take as long as real ones |
 | `-turbo` | The Z80 as fast as there is time for |
@@ -32,7 +33,7 @@ Print Screen opens the menu. "Start a file" takes a `.mzf`, `.mzt` or `.m12`.
 - **Choose the right computer first**, and "Restart". Many MZ-80K games work on an MZ-700, but not all.
 - **A game in BASIC** needs BASIC, which goes in first if it is there : `roms.md`.
 - **A game in several files** goes on to the next by itself, if they are in one directory and their names are the same up to the first bracket, as `Name (Loader).mzf` and `Name (Program).mzf`.
-- **Japanese games** need the Japanese MZ-700 for their letters to be right.
+- **Japanese games** need the Japanese characters, or their pictures are wrong : Space Harrier is full of arrows without. Change "Characters" in the menu, and see at once. A few need the whole Japanese MZ-700.
 
 By hand : choose "Tape", and type `L` (MZ-700, MZ-80A) or `LOAD` (MZ-80K) in the monitor, and CR. In BASIC it is `LOAD`, then `RUN`.
 
@@ -68,6 +69,7 @@ Letters, numbers and signs give what is on your own keyboard. These are differen
 
 Arrow keys move and change, and RETURN chooses. What you choose is kept in `mz700.cfg`, which is in `/mz700` on the board.
 
+- **Characters** : the model's own, or the European or Japanese ones. Only the two MZ-700s can change them. Each needs its ROM.
 - **PCG-700** is an extra that lets a program draw its own characters. A few games want one.
 - **Rewind it** shows how far the tape has got.
 - **Tapes load** : "Fast" is at once. "Real" is as slow as one, and may help a game that won't load.

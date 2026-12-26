@@ -3,6 +3,7 @@ Options :
   -load <file>     the same, from the PC
   -tape <path>     a tape on the storage
   -model <name>    700, 700j (the Japanese one), 80k or 80a
+  -characters <k>  own, european or japanese : those that an MZ-700 shows
   -pcg             with a PCG-700, which lets a program draw characters
   -slow            tapes take as long as real ones
   -turbo           the Z80 as fast as it will go

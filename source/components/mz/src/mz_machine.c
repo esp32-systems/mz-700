@@ -58,6 +58,7 @@ const MCHTIMING *mchTiming = &timings[MZ_700];
 static ROMFILE *roms = NULL;
 static int model = MZ_700,nextModel = MZ_700;
 static bool hasPCG = false,nextPCG = false;
+static int characters = 0;                                                          // 0 is its own, and see _FontROM()
 static uint8_t *ram,*rom,*font,*vram,*pcg,*nothing;                                 // 64K, 4K, 4K, 4K, 4K, and 4K of FF
 static uint8_t *readPage[16],*writePage[16];                                        // NULL : _ReadOther() and _WriteOther() do it.
 static const uint8_t *codePage[16];
@@ -361,10 +362,21 @@ void MCHSetPCG(int on) { nextPCG = on; }
 bool MCHIsReady(void) { return framesOn >= READY_FRAMES; }
 
 /**
+ * @return     which ROM the characters are in. The two MZ-700s can have each other's, as games are for one or the other.
+ */
+static int _FontROM(void) {
+    if (model > MZ_700J || characters == 0 || !MCHHasCharacters(characters)) return model * 2 + 1;
+    return (characters == 1) ? ROM_700_FONT : ROM_700J_FONT;
+}
+
+bool MCHHasCharacters(int which) { return which == 0 || (roms != NULL && roms[(which == 1) ? ROM_700_FONT : ROM_700J_FONT].data != NULL); }
+int MCHGetCharacters(void) { return characters; }
+
+/**
  * @brief      The characters. Some files have bit 0 on the left, and some bit 7 : the letter E shows which.
  */
 static void _LoadFont(void) {
-    const ROMFILE *f = &roms[model * 2 + 1];
+    const ROMFILE *f = &roms[_FontROM()];
     memset(font,0,FONT_SIZE);
     memcpy(font,f->data,(f->size > FONT_SIZE) ? FONT_SIZE : f->size);
     int left = 0;
@@ -374,7 +386,15 @@ static void _LoadFont(void) {
         for (int b = 0;b < 8;b++) if (d & (1 << b)) r |= 0x80 >> b;
         font[i] = r;
     }
-    memcpy(pcg,font,FONT_SIZE);
+    if (!hasPCG) memcpy(pcg,font,FONT_SIZE);                                        // (What a program has drawn is kept.)
+}
+
+void MCHSetCharacters(int which) {
+    if (which < 0 || which >= MCH_CHARACTERS || which == characters) return;
+    characters = which;
+    if (framesOn == 0 || !MCHHasModel(model)) return;                               // It isn't on yet.
+    _LoadFont();
+    VIDRedraw();
 }
 
 void MCHPressReset(void) {
@@ -398,6 +418,7 @@ void MCHReset(void) {
     hasPCG = nextPCG;
     memset(ram,0,0x10000);memset(vram,0,PAGE);
     _LoadFont();
+    memcpy(pcg,font,FONT_SIZE);
     MCHPatchROM(TAPGetFast());
     MCHPressReset();
     VIDRedraw();

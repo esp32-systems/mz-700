@@ -15,6 +15,7 @@
 //          -load <file>        The same, but from the PC
 //          -tape <file>        A tape on the storage
 //          -model <name>       700, 700j, 80k or 80a
+//          -characters <kind>  own, european or japanese
 //          -pcg                With a PCG-700
 //          -slow               Tapes take as long as real ones
 //          -turbo              The Z80 as fast as it will go
@@ -71,6 +72,7 @@ static void _Options(void) {
             for (int m = 0;m < MCH_MODELS;m++) if (strcasecmp(value,names[m]) == 0) { MCHSetModel(m);isModelAsked = true; }
             if (!isModelAsked) LOG("There is no model %s",value);
         }
+        if (strcmp(option,"-characters") == 0) MCHSetCharacters(strcasecmp(value,"japanese") == 0 ? 2 : (strcasecmp(value,"european") == 0 ? 1 : 0));
         if (strcmp(option,"-speed") == 0) speed = atoi(value);
         if (strcmp(option,"-frames") == 0) framesWanted = atoi(value);
         if (strcmp(option,"-screenshot") == 0) pictureFile = value;

@@ -19,6 +19,7 @@
 #define MCH_SHOWN       (200)                                                       // Lines of picture
 #define MCH_COLUMNS     (40)
 #define MCH_MAX_SPEED   (16)
+#define MCH_CHARACTERS  (3)
 
 typedef enum { MZ_700,MZ_700J,MZ_80K,MZ_80A,MCH_MODELS } MCHMODEL;
 typedef enum { ROM_700,ROM_700_FONT,ROM_700J,ROM_700J_FONT,ROM_80K,ROM_80K_FONT,ROM_80A,ROM_80A_FONT,MCH_ROMS } MCHROM;
@@ -63,6 +64,9 @@ int MCHGetModel(void);
 int MCHModelNow(void);                                                              // What it is until it is restarted
 void MCHSetPCG(int on);                                                             // From the next reset : a PCG-700
 int MCHGetPCG(void);
+void MCHSetCharacters(int which);                                                   // An MZ-700's, at once : 0 is the model's own, 1 European, 2 Japanese
+int MCHGetCharacters(void);
+bool MCHHasCharacters(int which);                                                   // Its ROM is there
 void MCHReset(void);                                                                // Turn it off, and on
 void MCHPressReset(void);                                                           // The button : memory is kept
 void MCHSetTurbo(bool on);                                                          // The Z80 has all the time there is

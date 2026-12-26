@@ -49,6 +49,7 @@ static const struct {
     void (*set)(int value);
 } settings[] = {
     { "model",0,MCH_MODELS - 1,MCHGetModel,MCHSetModel },                           // In mz_module.h's order
+    { "characters",0,MCH_CHARACTERS - 1,MCHGetCharacters,MCHSetCharacters },
     { "pcg",0,1,MCHGetPCG,MCHSetPCG },
     { "turbo",0,1,_GetTurbo,_SetTurbo },
     { "fasttape",0,1,TAPGetFast,TAPSetFast },
