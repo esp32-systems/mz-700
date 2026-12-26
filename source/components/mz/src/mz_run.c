@@ -81,7 +81,8 @@ bool MCHUpdate(void) {
     bool draw = true;
     const int speed = (TAPGetFast() && TAPIsTurning()) ? 0 : wanted;                // A tape is slow.
     static int was = 1;
-    if (speed != was) { was = speed;_StartAgain(); }
+    static const MCHTIMING *timing = NULL;                                          // Another computer has another clock.
+    if (speed != was || timing != mchTiming) { was = speed;timing = mchTiming;_StartAgain(); }
     if (speed != 0) {
         uint64_t due = startTime + (MCHClock() - startClock) * 1000000 / MCH_CLOCK / speed;
         if (now < due) return false;

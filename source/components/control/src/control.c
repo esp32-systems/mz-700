@@ -408,9 +408,9 @@ static void _Reset(void) {
 
 static void _Statistics(void) {
     const MCHSTATISTICS *s = MCHGetStatistics();
-    snprintf(reply,LINE_SIZE,"OK %llX %llX %llX %X %X %X",(unsigned long long)COMClockMicroseconds(),
+    snprintf(reply,LINE_SIZE,"OK %llX %llX %llX %X %X %X %X",(unsigned long long)COMClockMicroseconds(),
              (unsigned long long)s->cycles,(unsigned long long)s->busy,(unsigned)s->frames,(unsigned)s->drawn,
-             (unsigned)COMGetFreeSystemMemory());
+             (unsigned)COMGetFreeSystemMemory(),MCH_FRAME_US);
 }
 
 static void _Sound(void) {

@@ -232,7 +232,7 @@ class Storage:
 #
 # *******************************************************************************************
 
-FRAME_RATE = 6000000 / (312 * 384)                                                # 50.08 frames a second
+FRAME_RATE = 50                                                                 # Or 60, for typing's time
 
 JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"fire":16,"fire2":32 }
 REGISTERS = [ "AF","BC","DE","HL","IX","IY","SP","PC","AF'","BC'","DE'","HL'","I","R","IM","IFF" ]
@@ -364,7 +364,7 @@ def Measure(link,seconds,speed,cores):
     us,cycles,busy,frames,drawn = [b[i] - a[i] for i in range(5)]
     print("{0} for {1:.1f} seconds".format("Flat out" if speed == 0 else "{0} times real speed".format(speed),us / 1e6))
     print("  Frames          : {0:.1f} a second ({1:.2f} times real speed), {2:.1f} of them drawn".format(
-        frames * 1e6 / us,frames * 1e6 / us / FRAME_RATE,drawn * 1e6 / us))
+        frames * 1e6 / us,frames * b[6] / us,drawn * 1e6 / us))
     print("  The CPU         : {0:.2f}MHz".format(cycles / us))
     print("  The machine     : {0:.1f}% of core 0, and of the rest, control, USB and waiting".format(busy * 100 / us))
     print("  Memory free     : {0}K on the chip".format(b[5] // 1024))
