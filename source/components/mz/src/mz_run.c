@@ -10,6 +10,7 @@
 // *******************************************************************************************
 
 #include <stdlib.h>
+#include "storage_module.h"
 #include "common_module.h"
 #include "sound_module.h"
 #include "display_module.h"
@@ -101,6 +102,7 @@ bool MCHUpdate(void) {
     #endif
     if (draw) { lastDrawn = now;statistics.drawn++; }
     MCHRunFrame(draw);
+    if (TAPIsTurning()) STGLoading();                                               // Flash the LED
     statistics.frames++;
     const int taken = COMClockMicroseconds() - now;
     statistics.busy += taken;
