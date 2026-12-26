@@ -205,6 +205,7 @@ static void KEEPINRAM(_WriteOther)(uint16_t a,uint8_t data) {
     _WriteDevice(a,data);
 }
 
+uint8_t MCHScreen(int a) { return vram[a]; }
 uint8_t MCHPeek(uint16_t a) { return (readPage[a >> 12] != NULL) ? readPage[a >> 12][a & 0xFFF] : ((a & 0xF000) == VRAM && _HasVRAM(a)) ? vram[_VRAMAddress(a)] : 0xFF; }
 void MCHPoke(uint16_t a,uint8_t data) { if (writePage[a >> 12] != NULL) writePage[a >> 12][a & 0xFFF] = data; else _WriteOther(a,data); }
 

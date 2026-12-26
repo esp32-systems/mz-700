@@ -17,7 +17,7 @@
 #include "mz700.h"
 #include "mz_module.h"
 #include "usb_keycodes.h"
-#include "storage_module.h"
+#include "roms_module.h"
 #include "input.h"
 #include "menu.h"
 
@@ -61,15 +61,8 @@ static void _Start(void) {
     if (file[0] == 1) { MCHStart(file,size);return; }
     static const char *names[MCH_MODELS] = { "basic700.mzf","basic700j.mzf","basic80k.mzf","basic80a.mzf" };
     static uint8_t basic[128 + 0xC000];
-    char name[FS_MAXFILENAMESIZE+1];
-    #ifdef RUNTIME
-    snprintf(name,sizeof(name),"/%s",names[MCHGetModel()]);
-    #else
-    snprintf(name,sizeof(name),"/mz700/%s",names[MCHGetModel()]);
-    #endif
-    const int32_t h = FSOpenMode(name,FSMODE_READ);
-    const int32_t length = (h < 0) ? -1 : FSRead(h,basic,sizeof(basic));
-    if (h >= 0) FSClose(h);
+    const char *name = names[MCHGetModel()];
+    const int32_t length = ROMRead("mz700",name,basic,sizeof(basic));
     if (length <= 128) { LOG("This is for BASIC, and there is no %s",name);return; }
     TAPRewind();
     MCHStart(basic,length);

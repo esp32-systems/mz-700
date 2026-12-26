@@ -114,6 +114,7 @@ static bool _SaveMemory(void) {
     FILE *f = fopen(dumpFile,"wb");
     if (f == NULL) { LOG("Can't write %s",dumpFile);return false; }
     for (int a = 0;a < 0x10000;a++) fputc(MCHPeek(a),f);
+    for (int a = 0;a < 0x1000;a++) fputc(MCHScreen(a),f);
     return fclose(f) == 0;
 }
 

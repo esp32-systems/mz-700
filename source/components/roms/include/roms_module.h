@@ -27,3 +27,4 @@ typedef struct {
 
 bool ROMLoad(const char *machine,ROMFILE *roms,void (*idle)(void));                 // Wait for them all. false : there is no hope of it
 void ROMFree(ROMFILE *rom);                                                         // (Its data has been copied.)
+int32_t ROMRead(const char *machine,const char *file,uint8_t *data,int32_t most);    // Another file that is there, of any size, or -1

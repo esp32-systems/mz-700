@@ -81,6 +81,26 @@ static const char *_LoadOne(const char *machine,ROMFILE *rom) {
     return problem;
 }
 
+/**
+ * @brief      Read a file that may be there or not, of any size, from where the ROMs are.
+ *
+ * @return     How big it is, or -1.
+ */
+int32_t ROMRead(const char *machine,const char *file,uint8_t *data,int32_t most) {
+    char name[FS_MAXFILENAMESIZE+1];
+    int32_t size = -1;
+    snprintf(name,sizeof(name),"/roms/%s/%s",machine,file);
+    const int32_t h = STGIsAvailable() ? FSOpenMode(name,FSMODE_READ) : -1;
+    if (h >= 0) { size = FSRead(h,data,most);FSClose(h);return size; }
+    #ifdef RUNTIME
+    char path[1024];
+    snprintf(path,sizeof(path),"%sroms/%s/%s",SYSProgramDirectory(),machine,file);
+    FILE *f = fopen(path,"rb");
+    if (f != NULL) { size = fread(data,1,most,f);fclose(f); }
+    #endif
+    return size;
+}
+
 static void _Print(int row,const char *text,uint32_t ink) {
     for (int x = LEFT;*text != '\0' && x + CELL_WIDTH <= DSP_WIDTH;text++,x += CELL_WIDTH) {
         const int c = (*text < 0x20 || *text > 0x7E) ? '?' : *text;

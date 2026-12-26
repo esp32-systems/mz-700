@@ -72,6 +72,7 @@ void MCHRunFrame(bool draw);
 int64_t MCHClock(void);                                                             // T-states since the start
 int64_t MCHNow(void);                                                               // and in the middle of an instruction
 int MCHLineNow(void);
+uint8_t MCHScreen(int a);                                                           // The characters, and from 800 their colours, whatever is at D000
 uint8_t MCHPeek(uint16_t address);                                                  // As the Z80 sees it, but nothing happens
 void MCHPoke(uint16_t address,uint8_t data);
 void MCHPatchROM(bool isFast);                                                      // Loading by the monitor is done at once

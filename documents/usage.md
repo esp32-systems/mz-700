@@ -1,0 +1,82 @@
+# Using it
+
+It is a Sharp MZ-700, a Japanese MZ-700, an MZ-80K (or MZ-80C, which is the same) or an MZ-80A : a Z80, 40 x 25 characters, one voice and tapes. The menu says which.
+
+## On a PC
+
+```
+make -C source/mz700 emulator
+build/mz700 -start /game.mzf
+```
+
+It needs a C compiler, CMake and SDL3. `build/mz700 --help` lists the options.
+
+| | |
+| --- | --- |
+| `-start <file>` | A tape on the storage : start its first program |
+| `-load <file>` | The same, from anywhere on the PC |
+| `-tape <file>` | A tape, but don't start it |
+| `-model <name>` | `700`, `700j`, `80k` or `80a` |
+| `-pcg` | With a PCG-700 |
+| `-slow` | Tapes take as long as real ones |
+| `-turbo` | The Z80 as fast as there is time for |
+| `-speed <n>` | Times real speed, 1 to 16. 0 is flat out |
+| `-type <text>` | Type this once it is ready. `\n` is CR |
+| `-frames <n>` `-screenshot <file>` `-dump <file>` | Run for so long, then save the picture, or the memory |
+| `-storage <dir>` `-headless` `-control [port]` | Where the "SD card" is, no window, and `control.py` |
+
+## Starting a game
+
+Print Screen opens the menu. "Start a file" takes a `.mzf`, `.mzt` or `.m12`.
+
+- **Choose the right computer first**, and "Restart". Many MZ-80K games work on an MZ-700, but not all.
+- **A game in BASIC** needs BASIC, which goes in first if it is there : `roms.md`.
+- **A game in several files** goes on to the next by itself, if they are in one directory and their names are the same up to the first bracket, as `Name (Loader).mzf` and `Name (Program).mzf`.
+- **Japanese games** need the Japanese MZ-700 for their letters to be right.
+
+By hand : choose "Tape", and type `L` (MZ-700, MZ-80A) or `LOAD` (MZ-80K) in the monitor, and CR. In BASIC it is `LOAD`, then `RUN`.
+
+## The emulator's own keys
+
+| | |
+| --- | --- |
+| Print Screen | The menu |
+| Scroll Lock | The debugger |
+| Ctrl-F12 | Turbo |
+| Ctrl-Escape | Restart, as if it was turned off and on |
+
+## The MZ's keys
+
+Letters, numbers and signs give what is on your own keyboard. These are different :
+
+| PC | MZ | PC | MZ |
+| --- | --- | --- | --- |
+| Escape | BREAK | Tab | GRAPH |
+| Home | HOME or CLR | Caps Lock | ALPHA, or SML/CAP |
+| Backspace, Delete | DEL | Insert | INST |
+| F1 to F5 | The MZ-700's | Ctrl | CTRL |
+
+**A gamepad** is keys, as the MZ had no joysticks to begin with. "Pad" in the menu says which :
+
+| | Left, right, up, down | Buttons |
+| --- | --- | --- |
+| Cursor keys | The cursor keys | Space, CR |
+| 4 6 8 2 | Those | Space, 5 |
+| A D W S, Z X Q A, Z / Q A | Those | Space, CR |
+
+## The menu
+
+Arrow keys move and change, and RETURN chooses. What you choose is kept in `mz700.cfg`, which is in `/mz700` on the board.
+
+- **PCG-700** is an extra that lets a program draw its own characters. A few games want one.
+- **Rewind it** shows how far the tape has got.
+- **Tapes load** : "Fast" is at once. "Real" is as slow as one, and may help a game that won't load.
+- **Z80** : "Turbo" gives it all the time that there is.
+
+## Saving
+
+Saving adds to the end of the tape's file. Make an empty file, whose name ends in `.mzf`, for a new one.
+
+## Controlling it from the PC
+
+`source/scripts/control.py -h` lists what it can do : copy files, start them, press keys, take pictures, read memory and measure. `--port tcp:localhost:6565` is for the PC version, started with `-control`.
