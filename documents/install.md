@@ -28,7 +28,7 @@ If you build it yourself, the file is `source/mz700/build/board/p4/firmware.fact
 
 ### Adding the ROMs
 
-Put the board's SD card in your PC. Create a folder on it called `roms`, and inside that a folder called `mz700`. Copy the ROM files into the `mz700` folder, then put the card back in the board and restart it.
+Put the board's SD card in your PC. Create a folder on it called `sharp-mz700`, and inside that a folder called `system`. Copy the ROM files into the `system` folder, then put the card back in the board and restart it.
 
 If there are none, the screen says which it wants, and the emulator starts when they are there.
 
@@ -51,7 +51,7 @@ sudo usermod -aG dialout $USER
 There is nothing to install: the emulator runs from its own folder.
 
 1. Unpack the Windows download into a folder, such as `C:\mz700`. Keep `mz700.exe` and `SDL3.dll` together.
-2. In that folder, create a folder called `roms`, and inside that a folder called `mz700`.
+2. In that folder, create a folder called `roms`, and inside that a folder called `sharp-mz700`.
 3. Copy the ROM files into it.
 4. Double-click `mz700.exe`. The monitor's `*` appears.
 

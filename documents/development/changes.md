@@ -2,7 +2,7 @@
 
 ## Not released yet
 
-- **Its directories on the SD card have the same name as the project** : `/mz700` is now `/sharp-mz700`, and `/roms/mz700` is `/roms/sharp-mz700`. Rename yours, or it won't find your files.
+- **On the SD card, everything is in `/sharp-mz700`** : the ROMs in `/sharp-mz700/system`, which were in `/roms`. It was `/mz700` for the rest. Move yours, or it won't find them.
 
 ## 28th December 2026 : version 1.3
 
