@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 28th December 2026 : version 1.4
 
 - **On the SD card, everything is in `/sharp-mz700`** : the ROMs in `/sharp-mz700/system`, which were in `/roms`. It was `/mz700` for the rest. Move yours, or it won't find them.
 
