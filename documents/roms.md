@@ -2,7 +2,7 @@
 
 They aren't included, as they are copyright.
 
-**Put them in `/roms/mz700` on the SD card.** On a PC that is `roms/mz700`, in the directory that the program is in, or `build/roms/mz700` if you built it yourself.
+**Put them in `/roms/sharp-mz700` on the SD card.** On a PC that is `roms/sharp-mz700`, in the directory that the program is in, or `build/roms/sharp-mz700` if you built it yourself.
 
 You need the two for one computer. Without the MZ-700's, it is the first one that you have.
 

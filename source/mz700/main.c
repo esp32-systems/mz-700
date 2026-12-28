@@ -129,7 +129,7 @@ static bool _CheckROMs(void) {
     for (int i = 0;i < MCH_MODELS && !isModelAsked;i++) if (MCHHasModel(i)) { MCHSetModel(i);return true; }
     roms[MCHGetModel() * 2].isOptional = roms[MCHGetModel() * 2 + 1].isOptional = false;
     CTLSetWaiting(true);
-    if (!ROMLoad("mz700",roms,CTLUpdate)) return false;
+    if (!ROMLoad("sharp-mz700",roms,CTLUpdate)) return false;
     CTLSetWaiting(false);
     return true;
 }
@@ -154,7 +154,7 @@ int MAINPROGRAM(void) {
     SNDInitialise();
     NETInitialise();
     if (!MCHInitialise()) { LOG("Not enough memory");return 1; }
-    if (!ROMLoad("mz700",roms,CTLUpdate)) return 1;
+    if (!ROMLoad("sharp-mz700",roms,CTLUpdate)) return 1;
     MCHSetROMs(roms);
     const bool hasSound = AUDInitialise(SNDGetSampleFrequency());
     INPInitialise();

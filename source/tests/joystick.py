@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.normpath(os.path.join(HERE, "../.."))
 sys.path.insert(0, os.path.join(TOP, "source/scripts"))
 import control
-BASIC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TOP, "build/roms/mz700/basic700.mzf")
+BASIC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(TOP, "build/roms/sharp-mz700/basic700.mzf")
 PROGRAM = '\\n\\n\\n\\n10 A=53248\\n20 FOR I=0 TO 7:POKE A+I,ABS(JOY(I)):NEXT:GOTO 20\\nRUN\\n'    # Onto the top line of the screen
 #               Across 1, down 1, across 2, down 2 ; then the buttons, 1 or 2 of each
 CASES = (("nothing", 0, 0, (128, 128, 128, 128, 0, 0, 0, 0)), ("left", 1, 0, (0, 128, 128, 128, 0, 0, 0, 0)),

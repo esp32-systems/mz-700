@@ -62,7 +62,7 @@ static void _Start(void) {
     static const char *names[MCH_MODELS] = { "basic700.mzf","basic700j.mzf","basic80k.mzf","basic80a.mzf" };
     static uint8_t basic[128 + 0xC000];
     const char *name = names[MCHGetModel()];
-    const int32_t length = ROMRead("mz700",name,basic,sizeof(basic));
+    const int32_t length = ROMRead("sharp-mz700",name,basic,sizeof(basic));
     if (length <= 128) { LOG("This is for BASIC, and there is no %s",name);return; }
     TAPRewind();
     MCHStart(basic,length);

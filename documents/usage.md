@@ -84,7 +84,7 @@ The joysticks are the MZ-1X03. In S-BASIC, `JOY(0)` and `JOY(1)` are how far acr
 
 ## The menu
 
-Arrow keys move and change, and RETURN chooses. What you choose is kept in `mz700.cfg`, which is in `/mz700` on the board.
+Arrow keys move and change, and RETURN chooses. What you choose is kept in `mz700.cfg`, which is in `/sharp-mz700` on the board.
 
 - **Characters** : the model's own, or the European or Japanese ones. Only the two MZ-700s can change them. Each needs its ROM.
 - **PCG-700** is an extra that lets a program draw its own characters. A few games want one.

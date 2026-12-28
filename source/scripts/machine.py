@@ -19,13 +19,13 @@ from control import *
 
 NAME = "the MZ-700"
 GREETING = "MZCONTROL"
-ROMS = "mz700"
+ROMS = "sharp-mz700"
 HAS = "tape try turbo sound network profile regs load type joy"
 FRAME_RATE = 50   # Or 60, for typing's time
 REGISTERS = [ "AF","BC","DE","HL","IX","IY","SP","PC","AF'","BC'","DE'","HL'","I","R","IM","IFF" ]
 FLAGS = ("AF","SZ5H3PNC")
 JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"fire":16,"fire2":32 }
-START_DIRECTORY = "/mz700"
+START_DIRECTORY = "/sharp-mz700"
 
 @Command("reset [model]","turn it off and on, perhaps as another : 700, 700j, 80k or 80a")
 def ResetCommand(link,storage,words,args):

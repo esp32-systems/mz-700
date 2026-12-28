@@ -28,8 +28,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/mz700.cfg"
 #else
-#define DIRECTORY       "/mz700"
-#define FILE_NAME       "/mz700/mz700.cfg"                                              // The rest of the card is for other things.
+#define DIRECTORY       "/sharp-mz700"
+#define FILE_NAME       "/sharp-mz700/mz700.cfg"                                              // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (2048)                                                      // The most that is read
 #define USUAL_VOLUME    (70)

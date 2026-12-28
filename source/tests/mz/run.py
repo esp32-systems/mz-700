@@ -11,7 +11,7 @@
 #
 #       python3 run.py      The first part needs no ROMs : it makes a monitor that does the tests, and
 #                           characters that are numbers from a formula. So GitHub can run it. The second
-#                           part, tapes and keyboards, is only done if build/roms/mz700 has the ROMs.
+#                           part, tapes and keyboards, is only done if build/roms/sharp-mz700 has the ROMs.
 #
 # *******************************************************************************************
 # *******************************************************************************************
@@ -20,7 +20,7 @@ import os,shutil,struct,subprocess,sys,tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROGRAM = os.path.join(HERE,"../../../build/mz700")
-ROMS = os.path.join(HERE,"../../../build/roms/mz700")
+ROMS = os.path.join(HERE,"../../../build/roms/sharp-mz700")
 MODELS = { "700":"mz700","700j":"mz700j","80k":"mz80k","80a":"mz80a" }
 LINES = { "700":(3546894,227.2,312),"700j":(3579545,228,262),"80k":(2000000,128,260),"80a":(2000000,128,260) }
 SOUND = { "700":1108404,"700j":894886,"80k":1000000,"80a":1000000 }
@@ -78,12 +78,12 @@ def Monitor(model):
 def Shape(n): return ((n * 73) ^ (n >> 3) ^ (n >> 7)) & 0xFF
 
 def NoROMs(work):
-    os.makedirs(os.path.join(work,"roms/mz700"))
+    os.makedirs(os.path.join(work,"roms/sharp-mz700"))
     font = bytearray(Shape(n) for n in range(0x1000))
     font[5 * 8:5 * 8 + 8] = bytes([ 0x7E,0x40,0x40,0x78,0x40,0x40,0x7E,0 ])         # E, which says which side is the left
     for model,name in MODELS.items():
-        open(os.path.join(work,"roms/mz700",name + ".rom"),"wb").write(Monitor(model))
-        open(os.path.join(work,"roms/mz700",name + "-font.rom"),"wb").write(font if model.startswith("700") else font[:0x800])
+        open(os.path.join(work,"roms/sharp-mz700",name + ".rom"),"wb").write(Monitor(model))
+        open(os.path.join(work,"roms/sharp-mz700",name + "-font.rom"),"wb").write(font if model.startswith("700") else font[:0x800])
     for model in MODELS:
         frames = 300
         dump,picture,sound = Run(work,model,frames)
@@ -118,7 +118,7 @@ def NoROMs(work):
 #       With the real ROMs.
 #
 def WithROMs(work):
-    shutil.copytree(ROMS,os.path.join(work,"roms/mz700"))
+    shutil.copytree(ROMS,os.path.join(work,"roms/sharp-mz700"))
     tape = os.path.join(work,"t.mzf")
     saved = []
     for how in ([],["-slow"]):
