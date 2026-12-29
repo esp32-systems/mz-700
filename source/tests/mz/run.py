@@ -78,12 +78,12 @@ def Monitor(model):
 def Shape(n): return ((n * 73) ^ (n >> 3) ^ (n >> 7)) & 0xFF
 
 def NoROMs(work):
-    os.makedirs(os.path.join(work,"sharp-mz700/system"))
+    os.makedirs(os.path.join(work,"systems/roms/sharp-mz700"))
     font = bytearray(Shape(n) for n in range(0x1000))
     font[5 * 8:5 * 8 + 8] = bytes([ 0x7E,0x40,0x40,0x78,0x40,0x40,0x7E,0 ])         # E, which says which side is the left
     for model,name in MODELS.items():
-        open(os.path.join(work,"sharp-mz700/system",name + ".rom"),"wb").write(Monitor(model))
-        open(os.path.join(work,"sharp-mz700/system",name + "-font.rom"),"wb").write(font if model.startswith("700") else font[:0x800])
+        open(os.path.join(work,"systems/roms/sharp-mz700",name + ".rom"),"wb").write(Monitor(model))
+        open(os.path.join(work,"systems/roms/sharp-mz700",name + "-font.rom"),"wb").write(font if model.startswith("700") else font[:0x800])
     for model in MODELS:
         frames = 300
         dump,picture,sound = Run(work,model,frames)
@@ -118,7 +118,7 @@ def NoROMs(work):
 #       With the real ROMs.
 #
 def WithROMs(work):
-    shutil.copytree(ROMS,os.path.join(work,"sharp-mz700/system"))
+    shutil.copytree(ROMS,os.path.join(work,"systems/roms/sharp-mz700"))
     tape = os.path.join(work,"t.mzf")
     saved = []
     for how in ([],["-slow"]):
