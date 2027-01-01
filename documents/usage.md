@@ -13,6 +13,7 @@ It needs a C compiler, CMake and SDL3. `build/mz700 --help` lists the options.
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
 | `-start <file>` | A tape on the storage : start its first program |
 | `-load <file>` | The same, from anywhere on the PC |
 | `-tape <file>` | A tape, but don't start it |
