@@ -91,7 +91,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/sharp-mz700",&info) >= 0 && info.isDirectory) strcpy(directory,"/sharp-mz700");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/sharp-mz700",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/sharp-mz700");
 }
 
 static void _Open(void);
