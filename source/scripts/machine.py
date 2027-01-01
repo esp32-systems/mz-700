@@ -27,7 +27,7 @@ FLAGS = ("AF","SZ5H3PNC")
 JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"fire":16,"fire2":32 }
 START_DIRECTORY = "/software/sharp-mz700"
 
-@Command("reset [model]","turn it off and on, perhaps as another : 700, 700j, 80k or 80a")
+@Command("reset [model]","turn it off and on, perhaps as another : 700, 700j, 80k or 80a",words = (0,1))
 def ResetCommand(link,storage,words,args):
     models = [ "700","700j","80k","80a" ]
     if len(words) > 1 or (words and words[0].lower() not in models): raise ControlError("reset [" + " | ".join(models) + "]")
